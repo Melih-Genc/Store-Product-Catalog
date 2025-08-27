@@ -1,0 +1,675 @@
+/* CustomerPage.css - Pembe-Mor Temalı Çiçekli Tasarım */
+
+.customer-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f9f0ff 0%, #fce8f8 100%);
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Çiçek Dekorasyonları */
+.flower-decoration {
+    position: fixed;
+    font-size: 40px;
+    opacity: 0.6;
+    z-index: 0;
+}
+
+.flower-decoration.top-left {
+    top: 30px;
+    left: 30px;
+}
+
+.flower-decoration.top-right {
+    top: 30px;
+    right: 30px;
+}
+
+.flower-decoration.bottom-left {
+    bottom: 30px;
+    left: 30px;
+}
+
+.flower-decoration.bottom-right {
+    bottom: 30px;
+    right: 30px;
+}
+
+.customer-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Header */
+.customer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(206, 102, 210, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.customer-header h1 {
+    color: #8e24aa;
+    margin: 0;
+    font-size: 2rem;
+    text-align: center;
+    flex: 1;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(142, 36, 170, 0.1);
+}
+
+/* Geri Butonu */
+.back-button {
+    background: linear-gradient(135deg, #ba68c8 0%, #9575cd 100%);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(186, 104, 200, 0.3);
+}
+
+.back-button:hover {
+    transform: translateX(-2px);
+    box-shadow: 0 6px 20px rgba(186, 104, 200, 0.4);
+}
+
+.header-placeholder {
+    width: 100px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Küçük Yenileme Butonu */
+.refresh-btn-small {
+    background: linear-gradient(135deg, #e6b0ff 0%, #ff99cc 100%);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(206, 102, 210, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.refresh-btn-small:hover {
+    transform: rotate(180deg);
+    box-shadow: 0 6px 20px rgba(206, 102, 210, 0.4);
+}
+
+/* Yenileme Bölümü */
+.refresh-section {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.refresh-btn {
+    background: linear-gradient(135deg, #e6b0ff 0%, #ff99cc 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(206, 102, 210, 0.3);
+}
+
+.refresh-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(206, 102, 210, 0.4);
+}
+
+/* Kategori Filtreleme Bölümü */
+.category-filter-section {
+    background: linear-gradient(135deg, #e6b0ff 0%, #ff99cc 100%);
+    padding: 25px;
+    border-radius: 16px;
+    margin: 25px 0;
+    color: white;
+    box-shadow: 0 8px 25px rgba(206, 102, 210, 0.3);
+}
+
+.filter-header h3 {
+    margin: 0 0 20px 0;
+    font-size: 1.4rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+.filter-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.category-select {
+    padding: 15px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    background-color: white;
+    color: #2d3748;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    min-width: 300px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.category-select:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.4);
+    transform: scale(1.02);
+}
+
+.filter-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.active-filter {
+    background: rgba(255, 255, 255, 0.25);
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Ürün Sayısı */
+.products-count {
+    text-align: center;
+    color: #8e24aa;
+    margin: 20px 0;
+    font-size: 18px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(206, 102, 210, 0.2);
+}
+
+/* Loading */
+.loading-spinner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50vh;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #f3e5f5;
+    border-top: 4px solid #e6b0ff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-bottom: 25px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Hata Mesajı */
+.error-container {
+    text-align: center;
+    padding: 50px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(206, 102, 210, 0.2);
+    margin: 40px 0;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.error-container h2 {
+    color: #e53e3e;
+    margin-bottom: 20px;
+    font-size: 1.8rem;
+}
+
+.retry-btn {
+    background: linear-gradient(135deg, #e6b0ff 0%, #ff99cc 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(206, 102, 210, 0.3);
+}
+
+.retry-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(206, 102, 210, 0.4);
+}
+
+/* Ürün Grid */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+/* Ürün Kartı */
+.product-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(206, 102, 210, 0.2);
+    transition: all 0.3s ease;
+    position: relative;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(206, 102, 210, 0.3);
+}
+
+/* Ürün Resmi */
+.product-image {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.08);
+}
+
+/* Kategori Rozeti */
+.product-category-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: linear-gradient(135deg, #e6b0ff 0%, #ff99cc 100%);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(206, 102, 210, 0.3);
+    z-index: 2;
+}
+
+/* Ürün Bilgileri */
+.product-info {
+    padding: 25px;
+}
+
+.product-name {
+    color: #8e24aa;
+    margin: 0 0 15px 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.product-description {
+    color: #ab47bc;
+    margin: 0 0 20px 0;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+/* Ürün Kategorisi */
+.product-category {
+    background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+    padding: 12px;
+    border-radius: 10px;
+    margin: 0 0 20px 0;
+    border-left: 4px solid #ba68c8;
+}
+
+.product-category strong {
+    color: #7b1fa2;
+    font-weight: 600;
+}
+
+.product-price {
+    color: #e91e63;
+    font-size: 1.8rem;
+    font-weight: bold;
+    margin: 0 0 25px 0;
+    text-align: center;
+}
+
+/* Ürün Link Butonu */
+.product-link-btn {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.product-link-btn.has-link {
+    background: linear-gradient(135deg, #e6b0ff 0%, #ff99cc 100%);
+    color: white;
+    box-shadow: 0 6px 20px rgba(206, 102, 210, 0.3);
+}
+
+.product-link-btn.has-link:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(206, 102, 210, 0.4);
+}
+
+.product-link-btn.no-link {
+    background: #f3e5f5;
+    color: #ba68c8;
+    cursor: not-allowed;
+}
+
+/* Ürün Yok */
+.no-products {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 80px 30px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(206, 102, 210, 0.2);
+    margin: 40px 0;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.no-products h3 {
+    color: #8e24aa;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.no-products p {
+    color: #ab47bc;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+.view-all-btn {
+    background: linear-gradient(135deg, #e6b0ff 0%, #ff99cc 100%);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(206, 102, 210, 0.3);
+    margin: 10px;
+}
+
+.view-all-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(206, 102, 210, 0.4);
+}
+
+/* Footer */
+.customer-footer {
+    text-align: center;
+    padding: 30px;
+    color: #ab47bc;
+    border-top: 2px solid #f3e5f5;
+    margin-top: 60px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    box-shadow: 0 -4px 15px rgba(206, 102, 210, 0.2);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.customer-footer p:last-child {
+    margin-top: 10px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Responsive Tasarım */
+@media (max-width: 1024px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 25px;
+    }
+}
+
+@media (max-width: 768px) {
+    .customer-header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        padding: 25px 20px;
+    }
+
+    .customer-header h1 {
+        font-size: 1.7rem;
+        order: -1;
+    }
+
+    .header-placeholder {
+        display: none;
+    }
+
+    .category-filter-section {
+        padding: 20px;
+        margin: 20px 0;
+    }
+
+    .filter-header h3 {
+        font-size: 1.3rem;
+    }
+
+    .category-select {
+        min-width: 250px;
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 20px;
+    }
+
+    .product-image {
+        height: 240px;
+    }
+
+    .product-info {
+        padding: 20px;
+    }
+
+    .flower-decoration {
+        font-size: 30px;
+        opacity: 0.4;
+    }
+
+    .flower-decoration.top-left {
+        top: 15px;
+        left: 15px;
+    }
+
+    .flower-decoration.top-right {
+        top: 15px;
+        right: 15px;
+    }
+
+    .flower-decoration.bottom-left {
+        bottom: 15px;
+        left: 15px;
+    }
+
+    .flower-decoration.bottom-right {
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .customer-container {
+        padding: 15px;
+    }
+
+    .customer-header {
+        padding: 20px 15px;
+        margin-bottom: 20px;
+    }
+
+    .customer-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .back-button {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+
+    .category-filter-section {
+        padding: 18px 15px;
+        border-radius: 12px;
+    }
+
+    .filter-header h3 {
+        font-size: 1.2rem;
+        margin-bottom: 15px;
+    }
+
+    .category-select {
+        padding: 12px 15px;
+        font-size: 15px;
+        min-width: unset;
+        width: 100%;
+    }
+
+    .active-filter {
+        padding: 10px 16px;
+        font-size: 14px;
+    }
+
+    .products-count {
+        font-size: 16px;
+        padding: 12px;
+        margin: 15px 0;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .product-image {
+        height: 220px;
+    }
+
+    .product-category-badge {
+        top: 10px;
+        right: 10px;
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+
+    .product-info {
+        padding: 18px;
+    }
+
+    .product-name {
+        font-size: 1.2rem;
+        margin-bottom: 12px;
+    }
+
+    .product-price {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    .product-link-btn {
+        padding: 14px;
+        font-size: 15px;
+    }
+
+    .no-products {
+        padding: 50px 20px;
+        margin: 30px 0;
+    }
+
+    .customer-footer {
+        padding: 25px 20px;
+        margin-top: 40px;
+    }
+
+    .flower-decoration {
+        display: none;
+    }
+}
+
+/* Animasyonlar */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-card {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+.product-card:nth-child(odd) {
+    animation-delay: 0.1s;
+}
+
+.product-card:nth-child(even) {
+    animation-delay: 0.2s;
+}
