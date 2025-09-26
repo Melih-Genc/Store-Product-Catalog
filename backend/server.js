@@ -11,8 +11,7 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // ==================== MONGODB BAĞLANTISI ====================
-const MONGODB_URI = process.env.MONGODB_URI || 'mongodb+srv://nicolas:4424.MmMm@katalog.6lhzghf.mongodb.net/magaza-katalogu?retryWrites=true&w=majority';
-
+const MONGODB_URI = process.env.MONGODB_URI;
 mongoose.connect(MONGODB_URI, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
@@ -110,7 +109,9 @@ const Category = mongoose.model('Category', categorySchema);
 const User = mongoose.model('User', userSchema);
 
 // ==================== MULTER KONFİGÜRASYONU ====================
-const uploadsDir = path.join(__dirname, 'uploads');
+const uploadsDir = process.env.NODE_ENV === 'production'
+    ? '/tmp/uploads'
+    : path.join(__dirname, 'uploads');
 if (!fs.existsSync(uploadsDir)) {
     fs.mkdirSync(uploadsDir, { recursive: true });
     console.log('📁 Uploads klasörü oluşturuldu:', uploadsDir);
