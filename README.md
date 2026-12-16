@@ -11,7 +11,7 @@ Müşterilerin ürünleri inceleyebildiği, arayabildiği ve kategoriye göre fi
 
 Node.js 18+, npm ve geliştirme amaçlı bir MongoDB örneği gerekir.
 
-1. `backend/.env.example` dosyasını `backend/.env` olarak kopyalayın. `MONGODB_URI` ile geliştirme veritabanını, `JWT_SECRET` ile lokal kullanım için benzersiz bir anahtarı tanımlayın. Gerçek kimlik bilgilerini Git’e eklemeyin.
+1. `backend/.env.example` dosyasını `backend/.env` olarak kopyalayın. `MONGODB_URI` ile geliştirme veritabanını tanımlayın. Yöneticiye giriş açmak için `ADMIN_USERNAME`, en az 16 karakterli benzersiz `ADMIN_PASSWORD` ve ondan farklı, rastgele en az 32 baytlık `JWT_SECRET` ayarlayın. `demo-admin` yalnızca örnek kullanıcı adıdır; örnek dosyada geçerli parola veya anahtar yoktur. Bu değerler ayarlanmadan yönetici girişi kapalı kalır. Gerçek değerleri Git’e eklemeyin.
 2. İlk terminalde API’yi başlatın:
 
    ~~~bash
@@ -32,4 +32,4 @@ Arayüz <http://localhost:3000> adresindedir. API’nin varsayılan portu `5000`
 
 ## Dağıtım notu
 
-Bu sürümü doğrudan üretime almayın. Önce yönetici kimlik bilgilerinin kod dışında yönetilmesini ve JWT anahtarının zorunlu olmasını sağlayın. Görseller sunucu dosya sistemine yazılır; geçici dosya sistemi kullanan ortamlarda kalıcı depolama gerekir.
+Canlı ortamda bu değişkenleri barındırma hizmetinin gizli ayarlarına ekleyin. Daha önce depoda yer alan giriş bilgilerini ve anahtarları tekrar kullanmayın. JWT anahtarını değiştirmek mevcut oturumları sonlandırır. Görseller sunucu dosya sistemine yazılır; geçici dosya sistemi kullanan ortamlarda kalıcı depolama gerekir.

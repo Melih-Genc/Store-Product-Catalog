@@ -1,11 +1,11 @@
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 const express = require('express');
 const mongoose = require('mongoose');
 const multer = require('multer');
-const path = require('path');
 const fs = require('fs');
-const bcrypt = require('bcryptjs');
-const jwt = require('jsonwebtoken');
+const authenticateToken = require('./middleware/auth');
+const authRouter = require('./routes/auth');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -17,7 +17,7 @@ mongoose.connect(MONGODB_URI, {
     useUnifiedTopology: true,
 })
     .then(() => console.log('✅ MongoDB bağlantısı başarılı'))
-    .catch(err => console.error('❌ MongoDB bağlantı hatası:', err));
+    .catch(() => console.error('❌ MongoDB bağlantısı kurulamadı'));
 
 // ==================== MONGOOSE MODELLERİ ====================
 const productSchema = new mongoose.Schema({
@@ -70,43 +70,8 @@ const categorySchema = new mongoose.Schema({
     }
 });
 
-const userSchema = new mongoose.Schema({
-    username: {
-        type: String,
-        required: true,
-        unique: true,
-        trim: true
-    },
-    password: {
-        type: String,
-        required: true
-    },
-    role: {
-        type: String,
-        enum: ['admin', 'user'],
-        default: 'user'
-    },
-    createdAt: {
-        type: Date,
-        default: Date.now
-    }
-});
-
-// Şifre hashleme middleware
-userSchema.pre('save', async function(next) {
-    if (!this.isModified('password')) return next();
-    this.password = await bcrypt.hash(this.password, 12);
-    next();
-});
-
-// Şifre karşılaştırma metodu
-userSchema.methods.comparePassword = async function(candidatePassword) {
-    return await bcrypt.compare(candidatePassword, this.password);
-};
-
 const Product = mongoose.model('Product', productSchema);
 const Category = mongoose.model('Category', categorySchema);
-const User = mongoose.model('User', userSchema);
 
 // ==================== MULTER KONFİGÜRASYONU ====================
 const uploadsDir = process.env.NODE_ENV === 'production'
@@ -163,29 +128,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(uploadsDir));
 
-// ==================== AUTH MIDDLEWARE ====================
-const authenticateToken = async (req, res, next) => {
-    const authHeader = req.headers['authorization'];
-    const token = authHeader && authHeader.split(' ')[1];
-
-    if (!token) {
-        return res.status(401).json({
-            success: false,
-            error: 'Erişim tokenı gerekli'
-        });
-    }
-
-    try {
-        const decoded = jwt.verify(token, process.env.JWT_SECRET || 'fallback-secret');
-        req.user = await User.findById(decoded.userId);
-        next();
-    } catch (error) {
-        res.status(403).json({
-            success: false,
-            error: 'Geçersiz token'
-        });
-    }
-};
+app.use('/api/auth', authRouter);
 
 // ==================== ROUTES ====================
 
@@ -208,80 +151,9 @@ app.get('/api/health', async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            error: 'Database hatası: ' + error.message
+            error: 'Database bağlantısı doğrulanamadı'
         });
     }
-});
-
-// 2. AUTH LOGIN
-app.post('/api/auth/login', async (req, res) => {
-    try {
-        const { username, password } = req.body;
-
-        if (!username || !password) {
-            return res.status(400).json({
-                success: false,
-                error: 'Kullanıcı adı ve şifre gereklidir'
-            });
-        }
-
-        // Admin kullanıcıyı kontrol et veya oluştur
-        let user = await User.findOne({ username });
-        if (!user && username === 'mervegenc' && password === 'mervegenc7698') {
-            // Admin kullanıcıyı oluştur
-            user = new User({
-                username: 'mervegenc',
-                password: 'mervegenc7698',
-                role: 'admin'
-            });
-            await user.save();
-        }
-
-        if (!user || !(await user.comparePassword(password))) {
-            return res.status(401).json({
-                success: false,
-                error: 'Geçersiz kullanıcı adı veya şifre'
-            });
-        }
-
-        const token = jwt.sign(
-            { userId: user._id },
-            process.env.JWT_SECRET || 'fallback-secret',
-            { expiresIn: '24h' }
-        );
-
-        res.json({
-            success: true,
-            message: 'Giriş başarılı',
-            data: {
-                token: token,
-                user: {
-                    id: user._id,
-                    username: user.username,
-                    role: user.role
-                }
-            }
-        });
-
-    } catch (error) {
-        res.status(500).json({
-            success: false,
-            error: 'Sunucu hatası: ' + error.message
-        });
-    }
-});
-
-// 3. TOKEN DOĞRULAMA
-app.get('/api/auth/verify', authenticateToken, (req, res) => {
-    res.json({
-        success: true,
-        valid: true,
-        user: {
-            id: req.user._id,
-            username: req.user.username,
-            role: req.user.role
-        }
-    });
 });
 
 // 4. TÜM ÜRÜNLERİ GETİR
@@ -710,7 +582,7 @@ app.get('/api/mongodb-status', async (req, res) => {
     } catch (error) {
         res.status(500).json({
             success: false,
-            error: 'Bağlantı hatası: ' + error.message
+            error: 'Database bağlantısı doğrulanamadı'
         });
     }
 });
@@ -771,7 +643,6 @@ app.listen(PORT, '0.0.0.0', () => {
     console.log('🗂️  Categories: GET http://localhost:5000/api/categories');
     console.log('🖼️  Image Upload: /uploads/ klasörü aktif');
     console.log('💾 Database: MongoDB');
-    console.log('🔗 MongoDB URI: ', MONGODB_URI);
     console.log('=================================');
 });
 

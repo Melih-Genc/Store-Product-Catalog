@@ -1,65 +1,28 @@
 const jwt = require('jsonwebtoken');
+const { getAdminConfig, tokenOptions } = require('../config/admin-auth');
 
-const authenticateAdmin = (req, res, next) => {
-    try {
-        const token = req.header('Authorization');
-
-        if (!token) {
-            return res.status(401).json({
-                success: false,
-                error: 'Erişim reddedildi. Token gereklidir.'
-            });
-        }
-
-        // "Bearer " prefix kontrolü
-        const tokenValue = token.startsWith('Bearer ') ? token.slice(7) : token;
-
-        if (!tokenValue) {
-            return res.status(401).json({
-                success: false,
-                error: 'Geçersiz token formatı'
-            });
-        }
-
-        // Token doğrulama
-        const decoded = jwt.verify(
-            tokenValue,
-            process.env.JWT_SECRET || 'fallback_secret_key_12345'
-        );
-
-        // Admin rol kontrolü
-        if (decoded.role !== 'admin') {
-            return res.status(403).json({
-                success: false,
-                error: 'Yetersiz yetki'
-            });
-        }
-
-        req.user = decoded;
-        next();
-
-    } catch (error) {
-        console.error('Auth middleware error:', error);
-
-        if (error.name === 'TokenExpiredError') {
-            return res.status(401).json({
-                success: false,
-                error: 'Token süresi dolmuş'
-            });
-        }
-
-        if (error.name === 'JsonWebTokenError') {
-            return res.status(401).json({
-                success: false,
-                error: 'Geçersiz token'
-            });
-        }
-
-        res.status(500).json({
-            success: false,
-            error: 'Kimlik doğrulama hatası'
-        });
+function authenticateAdmin(req, res, next) {
+    const config = getAdminConfig();
+    if (!config) {
+        return res.status(503).json({ success: false, error: 'Yönetici girişi yapılandırılmamış' });
     }
-};
+
+    const authorization = req.get('Authorization') || '';
+    const match = /^Bearer (\S+)$/i.exec(authorization);
+    if (!match) {
+        return res.status(401).json({ success: false, error: 'Erişim tokenı gerekli' });
+    }
+
+    try {
+        const decoded = jwt.verify(match[1], config.secret, { ...tokenOptions, algorithms: ['HS256'] });
+        if (decoded.role !== 'admin' || decoded.username !== config.username) {
+            return res.status(403).json({ success: false, error: 'Yetersiz yetki' });
+        }
+        req.user = { id: 'catalog-admin', username: decoded.username, role: decoded.role };
+    } catch {
+        return res.status(401).json({ success: false, error: 'Geçersiz veya süresi dolmuş token' });
+    }
+    next();
+}
 
 module.exports = authenticateAdmin;
